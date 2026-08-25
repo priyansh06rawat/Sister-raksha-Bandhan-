@@ -3,370 +3,250 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7f3ef">
-<title>For Pinni</title>
+<meta name="theme-color" content="#f8eee0">
+<title>For Pinni ♡</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#f7f3ee;
-  --surface:#ffffff;
-  --ink:#2b2622;
-  --muted:#8c8177;
-  --line:#e7ddd2;
-  --accent:#a8624c;
-  --accent-soft:#f0dcd2;
-}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:"DM Sans",sans-serif;
-  -webkit-font-smoothing:antialiased
-}
+body{margin:0;background:#efe3d2;color:#3e2924;font-family:"DM Sans",sans-serif;overflow-x:hidden}
 button{font:inherit}
+.screen{min-height:100svh;display:none;align-items:center;justify-content:center;padding:28px 18px;position:relative;overflow:hidden}
+.screen.active{display:flex}
+.paper{width:min(100%,470px);min-height:calc(100svh - 56px);background:#fbf4e9;position:relative;border-radius:5px;box-shadow:0 18px 55px rgba(70,42,27,.16);overflow:hidden;padding:42px 25px}
+.paper:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#8e624e 0.7px,transparent .7px);background-size:7px 7px}
+.checker{position:absolute;inset:0 0 auto;height:22px;background:repeating-linear-gradient(90deg,#b33b35 0 22px,#f6d9c6 22px 44px),repeating-linear-gradient(0deg,transparent 0 11px,rgba(255,255,255,.45) 11px 22px);opacity:.95}
+.checker.bottom{top:auto;bottom:0;transform:rotate(180deg)}
+.content{position:relative;z-index:2;text-align:center;width:100%}
+.kicker{font-size:11px;letter-spacing:4px;text-transform:uppercase;font-weight:700;color:#a6473e}
+h1,h2,h3{font-family:"Playfair Display",serif;margin:10px 0}
+h1{font-size:41px;line-height:1.05}
+h2{font-size:32px}
+p{line-height:1.65}
+.hand{font-family:Caveat,cursive}
+.big-hand{font:700 60px/1.05 "Caveat",cursive;color:#a83e39}
+.btn{border:0;background:#a94139;color:#fff7ed;border-radius:999px;padding:14px 25px;font-weight:700;cursor:pointer;box-shadow:0 7px 0 #77302c;transition:.18s transform,.18s box-shadow}
+.btn:hover{transform:translateY(-2px);box-shadow:0 9px 0 #77302c}
+.btn:active{transform:translateY(4px);box-shadow:0 3px 0 #77302c}
+.btn.alt{background:#f1d4bc;color:#71342f;box-shadow:0 7px 0 #d1a98f}
+.buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.heart{position:absolute;font-size:28px;animation:float 4s ease-in-out infinite}
+.h1{left:12%;top:15%}.h4{right:15%;bottom:13%;animation-delay:1.4s}
+@keyframes float{50%{transform:translateY(-13px) rotate(8deg)}}
 
-.screen{
-  min-height:100svh;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:32px 20px
-}
-.screen.active{
-  display:flex;
-  animation:fadeIn .5s ease
-}
-@keyframes fadeIn{
-  from{opacity:0;transform:translateY(8px)}
-  to{opacity:1;transform:translateY(0)}
-}
+.petals{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.petal{position:absolute;top:-30px;font-size:16px;opacity:.75;animation:drift linear infinite}
+@keyframes drift{0%{transform:translateY(-10%) translateX(0) rotate(0deg);opacity:0}10%{opacity:.8}100%{transform:translateY(115vh) translateX(var(--dx,30px)) rotate(360deg);opacity:0}}
 
-.card{
-  width:min(100%,440px);
-  position:relative
-}
+.dots{display:flex;justify-content:center;gap:7px;position:absolute;top:16px;left:0;right:0;z-index:6}
+.dots span{width:6px;height:6px;border-radius:50%;background:#e0c7b1;transition:.25s}
+.dots span.on{background:#a94139;width:16px;border-radius:4px}
 
-.eyebrow{
-  font-size:12px;
-  letter-spacing:2.5px;
-  text-transform:uppercase;
-  color:var(--accent);
-  font-weight:600;
-  margin-bottom:14px
-}
+.pulse{animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
 
-h1,h2{
-  font-family:"Fraunces",serif;
-  font-weight:500;
-  margin:0 0 14px;
-  letter-spacing:-.01em;
-  color:var(--ink)
-}
-h1{font-size:38px;line-height:1.12}
-h2{font-size:28px;line-height:1.2}
+.hero-photo{width:160px;height:160px;margin:22px auto 20px;position:relative}
+.hero-photo .ring{position:absolute;inset:-8px;border-radius:50%;border:3px dashed #c2685c;opacity:.6}
+.hero-photo img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 25%;display:block;border:5px solid #fff;box-shadow:0 12px 26px rgba(70,42,27,.28)}
+.hero-photo .deco{position:absolute;font-size:30px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.12))}
+.hero-photo .deco.a{left:-10px;top:-6px}
+.hero-photo .deco.b{right:-12px;bottom:-4px}
 
-p{
-  line-height:1.7;
-  color:#54473d;
-  margin:0 0 8px;
-  font-size:15.5px
-}
+.warn-pill{display:inline-flex;align-items:center;gap:6px;background:#f6d9c6;color:#8a3a30;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:7px 16px;border-radius:999px;box-shadow:0 3px 0 #d9b190}
 
-.lede{
-  color:var(--muted);
-  font-size:16px;
-  max-width:360px
-}
+.certificate{margin:24px 4px;padding:26px 18px;border:2px solid #b55b50;outline:1px dashed #b55b50;outline-offset:-9px;background:#fff8ef;box-shadow:7px 8px 0 #e5cdb7;position:relative}
+.badge{width:70px;height:70px;margin:0 auto 14px;border-radius:50%;background:#d99b55;border:6px double #9b6030;display:grid;place-items:center;font-size:30px;animation:spin-in 1s ease}
+@keyframes spin-in{from{transform:rotate(-200deg) scale(.3);opacity:0}to{transform:rotate(0) scale(1);opacity:1}}
+.name{font:700 46px/1 "Caveat",cursive;color:#a94139}
+.ribbon{display:inline-block;background:#a94139;color:white;padding:8px 22px;margin:10px 0;transform:rotate(-2deg);font-weight:700;font-size:13px;letter-spacing:1px}
+.finePrint{font-size:11px;color:#9c8474;margin-top:14px;font-style:italic}
+.stamp{position:absolute;right:14px;bottom:14px;width:66px;height:66px;border:3px solid #4c7a5e;border-radius:50%;color:#4c7a5e;display:grid;place-items:center;font:700 10px/1.1 "DM Sans";text-align:center;transform:rotate(-14deg);opacity:.85}
 
-.progress-track{
-  position:absolute;
-  top:0;
-  left:0;
-  right:0;
-  height:2px;
-  background:var(--line);
-  border-radius:2px
-}
-.progress-track i{
-  display:block;
-  height:100%;
-  background:var(--accent);
-  border-radius:2px;
-  transition:width .5s ease
-}
+.strip-wrap{margin-top:20px;background:#fffdf9;border:1px solid #e5cfb9;padding:14px 14px 8px;box-shadow:6px 8px 0 #e2c8b0;transform:rotate(-1deg)}
+.strip{display:grid;grid-template-columns:1fr;gap:12px}
+.frame{background:#fff;border:6px solid #fff;box-shadow:0 4px 10px rgba(63,37,24,.16);position:relative}
+.frame:nth-child(odd){transform:rotate(-1.4deg)}
+.frame:nth-child(even){transform:rotate(1.2deg)}
+.frame img{width:100%;height:190px;object-fit:cover;object-position:50% 22%;display:block;filter:sepia(.12) saturate(1.05)}
+.frame .cap{font:600 16px "Caveat",cursive;text-align:center;padding:5px 0 2px;color:#7a4a3a}
+.tape{position:absolute;width:52px;height:18px;background:rgba(233,196,150,.85);top:-9px;left:50%;transform:translateX(-50%) rotate(-2deg);box-shadow:0 1px 2px rgba(0,0,0,.15)}
 
-.btn{
-  border:0;
-  background:var(--ink);
-  color:#fdfaf7;
-  border-radius:10px;
-  padding:14px 26px;
-  font-weight:600;
-  font-size:14.5px;
-  cursor:pointer;
-  transition:.2s opacity,.2s transform
-}
-.btn:hover{opacity:.88}
-.btn:active{transform:scale(.98)}
-.btn.ghost{
-  background:transparent;
-  color:var(--ink);
-  border:1px solid var(--line)
-}
-.btn-row{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:30px
-}
+.letter{margin-top:22px;text-align:left;background:#fffaf1;padding:24px 22px;border:1px solid #e0cbb9;box-shadow:4px 6px 0 #dfc7b1;font:500 21px/1.55 "Caveat",cursive;transform:rotate(-1deg)}
+.signature{text-align:right;font-size:26px;color:#a94139;margin-top:14px}
+.next{margin-top:22px}
+.spark{position:absolute;font-size:18px;animation:spark 2.2s infinite}
+@keyframes spark{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+.footer-note{font-size:12px;color:#987b6b;margin-top:18px}
 
-.portrait{
-  width:112px;
-  height:112px;
-  border-radius:50%;
-  overflow:hidden;
-  margin:0 0 26px;
-  box-shadow:0 1px 0 var(--line)
-}
-.portrait img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:50% 22%;
-  display:block
-}
+.confetti{position:absolute;width:8px;height:12px;top:-20px;opacity:0;animation:fall 3s ease-in forwards}
+@keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:.9;transform:translateY(115vh) rotate(540deg)}}
 
-.word-list{
-  margin:26px 0 4px;
-  border-top:1px solid var(--line)
-}
-.word-row{
-  display:flex;
-  align-items:baseline;
-  justify-content:space-between;
-  gap:16px;
-  padding:18px 0;
-  border-bottom:1px solid var(--line)
-}
-.word-row .num{
-  font-size:12px;
-  color:var(--muted);
-  font-variant-numeric:tabular-nums
-}
-.word-row .txt{
-  font-family:"Fraunces",serif;
-  font-size:19px;
-  flex:1;
-  text-align:right;
-  color:var(--ink)
-}
-
-.gallery{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-  margin-top:22px
-}
-.gallery figure{
-  margin:0;
-  border-radius:14px;
-  overflow:hidden;
-  background:var(--surface);
-  aspect-ratio:3/4;
-  position:relative
-}
-.gallery img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block
-}
-
-.letter{
-  margin-top:22px;
-  padding:28px 24px;
-  background:var(--surface);
-  border-radius:16px;
-  border:1px solid var(--line)
-}
-.letter p{font-size:16px}
-
-.sign{
-  margin-top:18px;
-  font-family:"Fraunces",serif;
-  font-style:italic;
-  color:var(--accent);
-  font-size:18px
-}
-
-.footnote{
-  margin-top:22px;
-  font-size:12.5px;
-  color:var(--muted)
-}
-
-@media(max-height:700px){
-  h1{font-size:32px}
-  .portrait{
-    width:92px;
-    height:92px
-  }
-  .gallery figure{
-    aspect-ratio:1/1
-  }
-}
+@media(max-height:740px){.paper{min-height:calc(100svh - 30px);padding-top:30px}.hero-photo{margin:14px auto 12px;width:130px;height:130px}.certificate{margin-top:14px}.strip-wrap{margin-top:14px}.frame img{height:150px}}
 </style>
 </head>
 <body>
 
 <section class="screen active" id="s1">
-<div class="card">
-<div class="portrait">
+<div class="paper">
+<div class="checker"></div><div class="checker bottom"></div>
+<div class="petals" id="petals-1"></div>
+<div class="heart h1">♡</div><div class="heart h4">♥</div>
+<div class="content" style="padding-top:56px">
+<div class="warn-pill">for pinni, with love</div>
+<div class="hero-photo pulse">
+<div class="ring"></div>
 <img src="pinni-2.jpg" alt="Pinni">
+<div class="deco a">🌼</div>
+<div class="deco b">🌸</div>
 </div>
-
-<div class="eyebrow">For Pinni</div>
-
-<h1>Every sister deserves<br>a page of her own.</h1>
-
-<p class="lede">
-So here's yours — a few words, a few photos, and everything I don't say often enough.
-</p>
-
-<div class="btn-row">
-<button class="btn" onclick="go(2)">Begin</button>
-</div>
-</div>
+<div class="big-hand">Hey, Pinni!</div>
+<h1>I made you<br>a little something.</h1>
+<p>A few photos, a few words, and one very biased certificate. Ready?</p>
+<button class="btn" onclick="go(2)">OPEN IT ♡</button>
+<div class="footer-note">Handled with love (and minor bribery).</div>
+</div></div>
 </section>
 
 <section class="screen" id="s2">
-<div class="card">
-
-<div class="progress-track">
-<i style="width:33%"></i>
+<div class="paper">
+<div class="checker"></div><div class="dots" id="dots"></div>
+<div class="content" style="padding-top:78px">
+<div class="kicker">Quick vibe check</div>
+<h2>Pinni, be honest...</h2>
+<div style="font-size:72px;margin:22px 0 6px">🕵️‍♀️</div>
+<div class="big-hand" style="font-size:52px;margin-top:16px">Are you ready to<br>feel things?</div>
+<p class="question" style="font-size:28px;max-width:330px;margin:22px auto">There's no wrong answer. Both buttons lead to the same place. This is not a democracy.</p>
+<div class="buttons">
+<button class="btn" onclick="go(3)">YES, OBVIOUSLY</button>
+<button class="btn alt" onclick="go(3)">NO BUT OK FINE</button>
 </div>
-
-<div class="eyebrow" style="margin-top:26px">You are</div>
-
-<h2>A few things<br>you are, to me.</h2>
-
-<div class="word-list" id="wordList"></div>
-
-<div class="btn-row">
-<button class="btn" onclick="go(3)">Continue</button>
-</div>
-
-</div>
+<div style="font-size:48px;margin-top:34px">✨ 🎀 ✨</div>
+</div></div>
 </section>
 
 <section class="screen" id="s3">
-<div class="card">
-
-<div class="progress-track">
-<i style="width:66%"></i>
+<div class="paper">
+<div class="checker"></div><div class="checker bottom"></div>
+<div class="content" style="padding-top:55px">
+<div class="kicker">This is legally binding, probably</div>
+<h1>Certificate of<br>Sisterhood Excellence</h1>
+<div class="certificate">
+<div class="badge">🏅</div>
+<div class="ribbon">100% OFFICIAL · NOT PHOTOSHOPPED</div>
+<div class="name">Pinni</div>
+<p>This certifies that the above named individual is, beyond all reasonable doubt, the Best Sister in the Entire Universe — patent pending.</p>
+<p class="hand" style="font-size:20px;margin-top:6px">Awarded for: unpaid therapy sessions, elite food theft, championship-level drama, and unmatched vibes.</p>
+<div class="finePrint">*No refunds. No exchanges. Sibling is non-transferable, even on bad days.</div>
+<div class="stamp">SEAL OF<br>APPROVAL</div>
 </div>
-
-<div class="eyebrow" style="margin-top:26px">A few favourites</div>
-
-<h2>Some moments<br>worth keeping.</h2>
-
-<div class="gallery">
-
-<figure>
-<img src="pinni-1.jpg" alt="Pinni">
-</figure>
-
-<figure>
-<img src="pinni-2.jpg" alt="Pinni">
-</figure>
-
-<figure>
-<img src="pinni-3.jpg" alt="Pinni">
-</figure>
-
-<figure>
-<img src="pinni-4.jpg" alt="Pinni">
-</figure>
-
-</div>
-
-<div class="btn-row">
-<button class="btn" onclick="go(4)">Read the letter</button>
-</div>
-
-</div>
+<button class="btn next" onclick="go(4)">OPEN THE GALLERY →</button>
+</div></div>
 </section>
 
 <section class="screen" id="s4">
-<div class="card">
-
-<div class="progress-track">
-<i style="width:100%"></i>
+<div class="paper">
+<div class="checker"></div>
+<div class="content" style="padding-top:52px">
+<div class="kicker">Exhibit A through D</div>
+<h2>Pinni's Rise to Fame</h2>
+<p class="hand" style="font-size:23px;margin:0">A totally unbiased museum of her greatness. ♡</p>
+<div class="strip-wrap">
+<div class="strip">
+<div class="frame"><div class="tape"></div><img src="pinni-1.jpg" alt="Pinni photo"><div class="cap">iconic pose #47</div></div>
+<div class="frame"><div class="tape"></div><img src="pinni-2.jpg" alt="Pinni photo"><div class="cap">"no filter needed" — she said, correctly</div></div>
+<div class="frame"><div class="tape"></div><img src="pinni-3.jpg" alt="Pinni photo"><div class="cap">future Vogue: Punjab edition</div></div>
+<div class="frame"><div class="tape"></div><img src="pinni-4.jpg" alt="Pinni photo"><div class="cap">certified camera magnet</div></div>
 </div>
+</div>
+<p class="footer-note">Fun fact: 9 out of 10 photos on my phone are her. The 10th is a screenshot of something she sent me.</p>
+<button class="btn next" onclick="go(5)">READ MY LETTER ♡</button>
+</div></div>
+</section>
 
-<div class="eyebrow" style="margin-top:26px">Dear Pinni</div>
-
-<h2>Happy Raksha Bandhan</h2>
-
+<section class="screen" id="s5">
+<div class="paper">
+<div class="checker"></div><div class="checker bottom"></div>
+<div class="petals" id="petals-5"></div>
+<div class="content" style="padding-top:52px">
+<div class="kicker">Ok fine, being serious for a second</div>
+<h2>Dear Pinni,</h2>
 <div class="letter">
-
-<p>
-Thank you — for the small things and the big ones, for showing up without being asked, and for being someone I never have to explain myself to.
-</p>
-
-<p>
-Some of my best memories are just ordinary days that happened to include you. I don't say this often enough, so I'm saying it here: I'm grateful you're my sister.
-</p>
-
-<p>
-Keep being exactly who you are.
-</p>
-
-<div class="sign">— Your sibling</div>
-
+<p>Life would genuinely be so boring without you.</p>
+<p>Thank you for the unhinged voice notes, the arguments we forget five minutes later, the laughs that make zero sense to anyone else, and turning ordinary days into our favourite stories.</p>
+<p>No matter how much we annoy each other (a lot, constantly, on purpose), you will always have a special place in my heart.</p>
+<p>Happy Raksha Bandhan, Pinni. Keep being dramatic, keep being iconic, and please never stop being you. ❤️</p>
+<div class="signature">Your forever annoying sibling ♡</div>
 </div>
-
-<div class="btn-row">
-<button class="btn ghost" onclick="go(1)">Read again</button>
+<div class="spark" style="left:12%;top:29%">✦</div><div class="spark" style="right:14%;top:41%">✧</div>
+<div style="font-size:46px;margin-top:22px">🌷 💕 🌷</div>
+<div class="buttons">
+<button class="btn next" onclick="burst()">CELEBRATE 🎉</button>
+<button class="btn alt next" onclick="restart()">READ IT AGAIN ↻</button>
 </div>
-
-<div class="footnote">
-Made with care, for you.
-</div>
-
-</div>
+</div></div>
 </section>
 
 <script>
 let current=1
-
+const totalDots=4
 function go(n){
-  document.getElementById("s"+current).classList.remove("active")
-  current=n
-  document.getElementById("s"+current).classList.add("active")
-  window.scrollTo({top:0,behavior:"smooth"})
+ document.getElementById("s"+current).classList.remove("active")
+ current=n
+ document.getElementById("s"+current).classList.add("active")
+ window.scrollTo({top:0,behavior:"smooth"})
+ updateDots()
+}
+function restart(){
+ go(1)
 }
 
-const words=[
-  "my calm in the chaos",
-  "the honest opinion I trust most",
-  "proof that home is a person, not a place",
-  "my favourite constant"
-]
+function updateDots(){
+ const el=document.getElementById("dots")
+ if(!el) return
+ el.innerHTML=""
+ if(current<2) return
+ for(let i=0;i<totalDots;i++){
+   const d=document.createElement("span")
+   if(i===current-2) d.classList.add("on")
+   el.appendChild(d)
+ }
+}
 
-const wl=document.getElementById("wordList")
+function seedPetals(id,count){
+  const el=document.getElementById(id)
+  if(!el) return
+  const glyphs=["🌸","🌼","🌷","💮","✿"]
+  for(let i=0;i<count;i++){
+    const p=document.createElement("div")
+    p.className="petal"
+    p.textContent=glyphs[Math.floor(Math.random()*glyphs.length)]
+    p.style.left=Math.random()*100+"%"
+    p.style.setProperty("--dx",(Math.random()*80-40)+"px")
+    p.style.animationDuration=(7+Math.random()*6)+"s"
+    p.style.animationDelay=(Math.random()*6)+"s"
+    p.style.fontSize=(12+Math.random()*10)+"px"
+    el.appendChild(p)
+  }
+}
+seedPetals("petals-1",8)
+seedPetals("petals-5",8)
 
-words.forEach((w,i)=>{
-  const row=document.createElement("div")
-  row.className="word-row"
-  row.innerHTML=`<span class="num">0${i+1}</span><span class="txt">${w}</span>`
-  wl.appendChild(row)
-})
+function burst(){
+  const paper=document.getElementById("s5").querySelector(".paper")
+  const colors=["#a94139","#d99b55","#f1cdb2","#8e624e","#e5cdb7"]
+  for(let i=0;i<44;i++){
+    const c=document.createElement("div")
+    c.className="confetti"
+    c.style.left=Math.random()*100+"%"
+    c.style.background=colors[Math.floor(Math.random()*colors.length)]
+    c.style.animationDelay=(Math.random()*0.6)+"s"
+    c.style.animationDuration=(2+Math.random()*1.5)+"s"
+    paper.appendChild(c)
+    setTimeout(()=>c.remove(),4000)
+  }
+}
 </script>
-
 </body>
 </html>
