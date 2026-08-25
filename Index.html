@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f3ef">
+<title>For Pinni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f3ee;
+  --surface:#ffffff;
+  --ink:#2b2622;
+  --muted:#8c8177;
+  --line:#e7ddd2;
+  --accent:#a8624c;
+  --accent-soft:#f0dcd2;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"DM Sans",sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+button{font:inherit}
+
+.screen{
+  min-height:100svh;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:32px 20px
+}
+.screen.active{
+  display:flex;
+  animation:fadeIn .5s ease
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.card{
+  width:min(100%,440px);
+  position:relative
+}
+
+.eyebrow{
+  font-size:12px;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  color:var(--accent);
+  font-weight:600;
+  margin-bottom:14px
+}
+
+h1,h2{
+  font-family:"Fraunces",serif;
+  font-weight:500;
+  margin:0 0 14px;
+  letter-spacing:-.01em;
+  color:var(--ink)
+}
+h1{font-size:38px;line-height:1.12}
+h2{font-size:28px;line-height:1.2}
+
+p{
+  line-height:1.7;
+  color:#54473d;
+  margin:0 0 8px;
+  font-size:15.5px
+}
+
+.lede{
+  color:var(--muted);
+  font-size:16px;
+  max-width:360px
+}
+
+.progress-track{
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:2px;
+  background:var(--line);
+  border-radius:2px
+}
+.progress-track i{
+  display:block;
+  height:100%;
+  background:var(--accent);
+  border-radius:2px;
+  transition:width .5s ease
+}
+
+.btn{
+  border:0;
+  background:var(--ink);
+  color:#fdfaf7;
+  border-radius:10px;
+  padding:14px 26px;
+  font-weight:600;
+  font-size:14.5px;
+  cursor:pointer;
+  transition:.2s opacity,.2s transform
+}
+.btn:hover{opacity:.88}
+.btn:active{transform:scale(.98)}
+.btn.ghost{
+  background:transparent;
+  color:var(--ink);
+  border:1px solid var(--line)
+}
+.btn-row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:30px
+}
+
+.portrait{
+  width:112px;
+  height:112px;
+  border-radius:50%;
+  overflow:hidden;
+  margin:0 0 26px;
+  box-shadow:0 1px 0 var(--line)
+}
+.portrait img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 22%;
+  display:block
+}
+
+.word-list{
+  margin:26px 0 4px;
+  border-top:1px solid var(--line)
+}
+.word-row{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:16px;
+  padding:18px 0;
+  border-bottom:1px solid var(--line)
+}
+.word-row .num{
+  font-size:12px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums
+}
+.word-row .txt{
+  font-family:"Fraunces",serif;
+  font-size:19px;
+  flex:1;
+  text-align:right;
+  color:var(--ink)
+}
+
+.gallery{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:22px
+}
+.gallery figure{
+  margin:0;
+  border-radius:14px;
+  overflow:hidden;
+  background:var(--surface);
+  aspect-ratio:3/4;
+  position:relative
+}
+.gallery img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block
+}
+
+.letter{
+  margin-top:22px;
+  padding:28px 24px;
+  background:var(--surface);
+  border-radius:16px;
+  border:1px solid var(--line)
+}
+.letter p{font-size:16px}
+
+.sign{
+  margin-top:18px;
+  font-family:"Fraunces",serif;
+  font-style:italic;
+  color:var(--accent);
+  font-size:18px
+}
+
+.footnote{
+  margin-top:22px;
+  font-size:12.5px;
+  color:var(--muted)
+}
+
+@media(max-height:700px){
+  h1{font-size:32px}
+  .portrait{
+    width:92px;
+    height:92px
+  }
+  .gallery figure{
+    aspect-ratio:1/1
+  }
+}
+</style>
+</head>
+<body>
+
+<section class="screen active" id="s1">
+<div class="card">
+<div class="portrait">
+<img src="pinni-2.jpg" alt="Pinni">
+</div>
+
+<div class="eyebrow">For Pinni</div>
+
+<h1>Every sister deserves<br>a page of her own.</h1>
+
+<p class="lede">
+So here's yours — a few words, a few photos, and everything I don't say often enough.
+</p>
+
+<div class="btn-row">
+<button class="btn" onclick="go(2)">Begin</button>
+</div>
+</div>
+</section>
+
+<section class="screen" id="s2">
+<div class="card">
+
+<div class="progress-track">
+<i style="width:33%"></i>
+</div>
+
+<div class="eyebrow" style="margin-top:26px">You are</div>
+
+<h2>A few things<br>you are, to me.</h2>
+
+<div class="word-list" id="wordList"></div>
+
+<div class="btn-row">
+<button class="btn" onclick="go(3)">Continue</button>
+</div>
+
+</div>
+</section>
+
+<section class="screen" id="s3">
+<div class="card">
+
+<div class="progress-track">
+<i style="width:66%"></i>
+</div>
+
+<div class="eyebrow" style="margin-top:26px">A few favourites</div>
+
+<h2>Some moments<br>worth keeping.</h2>
+
+<div class="gallery">
+
+<figure>
+<img src="pinni-1.jpg" alt="Pinni">
+</figure>
+
+<figure>
+<img src="pinni-2.jpg" alt="Pinni">
+</figure>
+
+<figure>
+<img src="pinni-3.jpg" alt="Pinni">
+</figure>
+
+<figure>
+<img src="pinni-4.jpg" alt="Pinni">
+</figure>
+
+</div>
+
+<div class="btn-row">
+<button class="btn" onclick="go(4)">Read the letter</button>
+</div>
+
+</div>
+</section>
+
+<section class="screen" id="s4">
+<div class="card">
+
+<div class="progress-track">
+<i style="width:100%"></i>
+</div>
+
+<div class="eyebrow" style="margin-top:26px">Dear Pinni</div>
+
+<h2>Happy Raksha Bandhan</h2>
+
+<div class="letter">
+
+<p>
+Thank you — for the small things and the big ones, for showing up without being asked, and for being someone I never have to explain myself to.
+</p>
+
+<p>
+Some of my best memories are just ordinary days that happened to include you. I don't say this often enough, so I'm saying it here: I'm grateful you're my sister.
+</p>
+
+<p>
+Keep being exactly who you are.
+</p>
+
+<div class="sign">— Your sibling</div>
+
+</div>
+
+<div class="btn-row">
+<button class="btn ghost" onclick="go(1)">Read again</button>
+</div>
+
+<div class="footnote">
+Made with care, for you.
+</div>
+
+</div>
+</section>
+
+<script>
+let current=1
+
+function go(n){
+  document.getElementById("s"+current).classList.remove("active")
+  current=n
+  document.getElementById("s"+current).classList.add("active")
+  window.scrollTo({top:0,behavior:"smooth"})
+}
+
+const words=[
+  "my calm in the chaos",
+  "the honest opinion I trust most",
+  "proof that home is a person, not a place",
+  "my favourite constant"
+]
+
+const wl=document.getElementById("wordList")
+
+words.forEach((w,i)=>{
+  const row=document.createElement("div")
+  row.className="word-row"
+  row.innerHTML=`<span class="num">0${i+1}</span><span class="txt">${w}</span>`
+  wl.appendChild(row)
+})
+</script>
+
+</body>
+</html>
